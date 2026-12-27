@@ -4,18 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PawAmanat - Transparent animal rescue fundraising and AI pet story tools.">
 <title>PawAmanat | Every Rescue. Every Rupee. Accounted For.</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#f6f8f5;color:#24332d;line-height:1.6}
-header{background:#123d32;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{background:#123d32;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:25px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:15px}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
 .hero{padding:75px 7%;background:linear-gradient(120deg,#dff2e8,#f7f5e9);text-align:center}
 .hero h1{font-size:clamp(32px,6vw,48px);line-height:1.2;margin-bottom:18px}
 .hero p{max-width:680px;margin:auto;color:#52665d}
-.btn{display:inline-block;background:#16835e;color:white;padding:13px 24px;border-radius:8px;text-decoration:none;margin-top:18px;border:0;cursor:pointer;font-weight:bold}
+.btn{display:inline-block;background:#16835e;color:white;padding:13px 24px;border-radius:8px;text-decoration:none;margin-top:20px;border:0;cursor:pointer;font-weight:bold}
+.btn:hover,.generate:hover{background:#106c4d}
 section{padding:55px 7%}
 .section-title{text-align:center;font-size:29px;margin-bottom:10px}
 .sub{text-align:center;color:#718078;margin-bottom:30px}
@@ -28,16 +33,18 @@ section{padding:55px 7%}
 .tag{display:inline-block;background:#fff0cc;color:#805b00;padding:4px 9px;border-radius:20px;font-size:12px;margin:8px 0}
 .pet p{color:#65736c;font-size:14px}
 .notice{background:#fff7df;border-left:4px solid #d6a52b;padding:14px;margin-top:22px;font-size:13px}
-.generator{max-width:750px;margin:auto}
+.generator{max-width:760px;margin:auto}
 label{display:block;font-weight:bold;margin:15px 0 6px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccd8d1;border-radius:8px;font-size:15px;background:#fff}
-textarea{min-height:100px;resize:vertical}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd8d1;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:110px;resize:vertical}
 .generate{width:100%;padding:14px;background:#16835e;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
 .result{display:none;margin-top:22px;background:#f0f7f2;border-radius:10px;padding:18px}
-.result h3{margin-bottom:10px;color:#123d32}
-.result p{white-space:pre-wrap}
+.result h3{margin-bottom:12px;color:#123d32}
+.result p{white-space:pre-wrap;overflow-wrap:anywhere}
 .copy{background:#123d32;color:white;padding:11px 18px;border:0;border-radius:7px;margin-top:15px;cursor:pointer}
+.steps .step{box-shadow:none;border:1px solid #e7eee9}
 footer{background:#123d32;color:#dcebe4;text-align:center;padding:30px 7%;font-size:13px}
+footer p{margin-top:5px}
 </style>
 </head>
 
@@ -48,10 +55,12 @@ footer{background:#123d32;color:#dcebe4;text-align:center;padding:30px 7%;font-s
 <nav>
 <a href="#about">About</a>
 <a href="#rescues">Rescues</a>
-<a href="#story">AI Story</a>
+<a href="#story">AI Story Generator</a>
 <a href="#impact">Impact</a>
 </nav>
 </header>
+
+<main>
 
 <div class="hero">
 <h1>Every Rescue.<br>Every Rupee. Accounted For.</h1>
@@ -99,16 +108,17 @@ footer{background:#123d32;color:#dcebe4;text-align:center;padding:30px 7%;font-s
 </div>
 </section>
 
+<!-- AI PET STORY GENERATOR -->
 <section id="story">
-<h2 class="section-title">🐾 Pet Story Generator</h2>
-<p class="sub">Turn supplied rescue information into a clear, compassionate story.</p>
+<h2 class="section-title">🐾 AI Pet Story Generator</h2>
+<p class="sub">Create a compassionate rescue story using the information you provide.</p>
 
 <div class="generator">
 
 <label for="petName">Pet Name</label>
 <input id="petName" type="text" placeholder="Enter pet name">
 
-<label for="animal">Animal</label>
+<label for="animal">Animal Type</label>
 <select id="animal">
 <option value="">Select animal</option>
 <option>Dog</option>
@@ -121,19 +131,21 @@ footer{background:#123d32;color:#dcebe4;text-align:center;padding:30px 7%;font-s
 <label for="location">Rescue Location</label>
 <input id="location" type="text" placeholder="Enter city or area">
 
-<label for="condition">Current Condition</label>
-<textarea id="condition" placeholder="Describe only the known condition and circumstances. Do not add unverified claims."></textarea>
+<label for="condition">Known Condition and Circumstances</label>
+<textarea id="condition" placeholder="Describe only the known condition and circumstances."></textarea>
 
-<button class="generate" onclick="generateStory()">Generate Pet Story</button>
+<button class="generate" type="button" onclick="generateStory()">
+Generate Pet Story
+</button>
 
 <div class="result" id="result">
-<h3 id="storyTitle">Pet Story</h3>
+<h3 id="storyTitle">Your Pet Story</h3>
 <p id="storyText"></p>
-<button class="copy" onclick="copyStory()">Copy Story</button>
+<button class="copy" type="button" onclick="copyStory()">Copy Story</button>
 </div>
 
 <div class="notice">
-This prototype creates a story draft from the information entered. It does not verify rescue claims or replace an AI model.
+<strong>Transparency:</strong> This prototype creates a story draft from supplied information. It does not independently verify rescue claims, invent medical details or connect to an external AI model yet.
 </div>
 
 </div>
@@ -150,7 +162,7 @@ This prototype creates a story draft from the information entered. It does not v
 </div>
 
 <div class="step">
-<h3>2. Pet Story</h3>
+<h3>2. AI Pet Story</h3>
 <p>Prepare a compassionate story using supplied information.</p>
 </div>
 
@@ -165,6 +177,8 @@ This prototype creates a story draft from the information entered. It does not v
 </div>
 </div>
 </section>
+
+</main>
 
 <footer>
 <h3>🐾 PawAmanat</h3>
@@ -193,7 +207,8 @@ const story=
 "Animal: "+animal+"\n"+
 "Location: "+location+"\n\n"+
 name+" is a "+animal.toLowerCase()+" whose story has been shared with PawAmanat.\n\n"+
-"Known circumstances:\n"+condition+"\n\n"+
+"KNOWN CIRCUMSTANCES:\n"+
+condition+"\n\n"+
 "Every animal deserves compassion, responsible care and a chance for a better future. PawAmanat aims to make rescue information and support transparent, with updates based on documented evidence.\n\n"+
 "Support for this case should be based on verified information and clearly recorded needs.\n\n"+
 "PawAmanat — Every Rescue. Every Rupee. Accounted For.\n\n"+
@@ -203,19 +218,27 @@ document.getElementById("storyTitle").textContent=title;
 document.getElementById("storyText").textContent=story;
 document.getElementById("result").style.display="block";
 
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+
 }
 
 function copyStory(){
+
 const story=document.getElementById("storyText").textContent;
+
 if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(story).then(()=>{
+navigator.clipboard.writeText(story).then(function(){
 alert("Story copied successfully!");
-}).catch(()=>{
+}).catch(function(){
 alert("Please select and copy the story manually.");
 });
 }else{
 alert("Please select and copy the story manually.");
 }
+
 }
 </script>
 
