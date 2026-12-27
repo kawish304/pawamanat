@@ -1,246 +1,437 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="PawAmanat - Transparent animal rescue fundraising and AI pet story tools.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PawAmanat | Every Rescue. Every Rupee. Accounted For.</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#f6f8f5;color:#24332d;line-height:1.6}
-header{background:#123d32;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:25px;font-weight:bold}
-nav{display:flex;flex-wrap:wrap;gap:15px}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{text-decoration:underline}
-.hero{padding:75px 7%;background:linear-gradient(120deg,#dff2e8,#f7f5e9);text-align:center}
-.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.2;margin-bottom:18px}
-.hero p{max-width:680px;margin:auto;color:#52665d}
-.btn{display:inline-block;background:#16835e;color:white;padding:13px 24px;border-radius:8px;text-decoration:none;margin-top:20px;border:0;cursor:pointer;font-weight:bold}
-.btn:hover,.generate:hover{background:#106c4d}
-section{padding:55px 7%}
-.section-title{text-align:center;font-size:29px;margin-bottom:10px}
-.sub{text-align:center;color:#718078;margin-bottom:30px}
-.stats,.pet-grid,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.stat,.pet,.step,.generator{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #173d3210}
-.stat{text-align:center}
-.stat strong{font-size:27px;color:#16835e;display:block}
-.pet{text-align:center}
-.pet-icon{font-size:55px}
-.tag{display:inline-block;background:#fff0cc;color:#805b00;padding:4px 9px;border-radius:20px;font-size:12px;margin:8px 0}
-.pet p{color:#65736c;font-size:14px}
-.notice{background:#fff7df;border-left:4px solid #d6a52b;padding:14px;margin-top:22px;font-size:13px}
-.generator{max-width:760px;margin:auto}
-label{display:block;font-weight:bold;margin:15px 0 6px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccd8d1;border-radius:8px;font-size:15px;background:white}
-textarea{min-height:110px;resize:vertical}
-.generate{width:100%;padding:14px;background:#16835e;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
-.result{display:none;margin-top:22px;background:#f0f7f2;border-radius:10px;padding:18px}
-.result h3{margin-bottom:12px;color:#123d32}
-.result p{white-space:pre-wrap;overflow-wrap:anywhere}
-.copy{background:#123d32;color:white;padding:11px 18px;border:0;border-radius:7px;margin-top:15px;cursor:pointer}
-.steps .step{box-shadow:none;border:1px solid #e7eee9}
-footer{background:#123d32;color:#dcebe4;text-align:center;padding:30px 7%;font-size:13px}
-footer p{margin-top:5px}
+:root{--g:#145344;--mint:#eaf5ed;--ink:#18332c;--muted:#64736c;--line:#e2eae4;--gold:#f5e6bd}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf6;color:var(--ink);font:16px/1.6 system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,92%);margin:auto}
+.top{background:#10392f;color:white;padding:8px 0;font-size:13px}
+.nav{background:white;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:5}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{font-size:23px;font-weight:850;color:var(--g)}
+.links{display:flex;gap:20px;font-weight:650;font-size:14px}
+.hero{padding:60px 0;background:linear-gradient(120deg,#eaf5ed,#fbf5e5)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.eyebrow{color:#24745c;font-size:12px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.05;margin:12px 0}
+.hero p{color:var(--muted);max-width:600px}
+.heroart,.stat,.pet,.story,.step{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 28px #123b3210}
+.heroart{text-align:center;padding:30px}
+.heroart b{display:block}
+.paw{font-size:90px}
+.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-block}
+.primary{background:var(--g);color:white}
+.light{background:#edf5ef;color:var(--g)}
+.outline{background:white;color:var(--g);border:1px solid var(--line)}
+.section{padding:55px 0}
+.head{text-align:center;max-width:700px;margin:0 auto 28px}
+.head h2{font-size:34px;line-height:1.15;margin:7px 0}
+.head p,.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-22px;position:relative}
+.stat{text-align:center;padding:18px}
+.stat b{font-size:24px;color:var(--g);display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.pets{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.pet{overflow:hidden}
+.pethead{padding:20px;background:#f0f7f1;display:flex;gap:16px;align-items:center}
+.emoji{font-size:54px;background:#e2f0e5;border-radius:17px;padding:8px}
+.pethead h3{margin:0;font-size:23px}
+.tag{font-size:11px;font-weight:850;color:#775b1c;background:var(--gold);padding:4px 8px;border-radius:20px}
+.petbody{padding:20px}
+.petbody p{color:var(--muted)}
+.fund{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.fund b{color:var(--g)}
+.bar{height:12px;background:#e9efea;border-radius:20px;overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#1b7058,#70b68c);border-radius:20px}
+.actions{display:flex;gap:9px}
+.actions button{flex:1}
+.notice{background:#fff6df;border:1px solid #efdfb8;border-radius:12px;padding:13px;margin-top:20px;color:#705315;font-size:13px}
+.story{max-width:750px;margin:auto;padding:24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-weight:750;font-size:14px}
+input,select,textarea{font:inherit;padding:11px;border:1px solid #d8e3db;border-radius:9px;width:100%}
+textarea{min-height:85px}
+.output{display:none;white-space:pre-wrap;background:#f3f8f4;padding:16px;border-radius:10px;margin-top:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step{padding:20px}
+.step h3{margin:8px 0}
+.step p{color:var(--muted);font-size:14px}
+.footer{background:#10392f;color:white;padding:30px 0;margin-top:20px}
+.footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.backdrop{display:none;position:fixed;inset:0;background:#071e18bb;z-index:20;align-items:center;justify-content:center;padding:14px}
+.backdrop.show{display:flex}
+.modal{background:white;border-radius:18px;padding:22px;width:min(500px,100%);max-height:94vh;overflow:auto}
+.close{float:right;border:0;border-radius:8px;padding:7px 10px;cursor:pointer}
+.sim{background:#fff4d9;color:#715515;padding:10px;border-radius:9px;font-size:13px;font-weight:850;margin:12px 0}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.amounts button{padding:10px;border:1px solid #d9e4dc;background:white;border-radius:9px;color:var(--g);font-weight:800}
+.amounts button.active{background:#e8f4ec;border-color:var(--g)}
+.check{display:flex;gap:8px;font-size:13px;color:var(--muted);margin:13px 0}
+.check input{width:auto}
+.receipt{display:none;background:#f5faf6;border:1px dashed #91b19b;border-radius:12px;padding:16px;margin-top:14px}
+.receipt h3{color:var(--g);margin:0}
+.rline{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:7px 0;font-size:13px}
+.rline:last-child{border:0}
+.rid{font-family:monospace;overflow-wrap:anywhere}
+@media(max-width:700px){
+.hero .wrap{grid-template-columns:1fr}
+.links{display:none}
+.stats,.pets,.steps,.fields{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.section{padding:42px 0}
+.hero{padding:42px 0}
+.actions{flex-direction:column}
+}
 </style>
 </head>
-
 <body>
 
-<header>
-<div class="logo">🐾 PawAmanat</div>
-<nav>
-<a href="#about">About</a>
-<a href="#rescues">Rescues</a>
-<a href="#story">AI Story Generator</a>
-<a href="#impact">Impact</a>
+<div class="top">
+<div class="wrap">🐾 PawAmanat demonstration project • Simulated payments only</div>
+</div>
+
+<nav class="nav">
+<div class="wrap">
+<a class="brand" href="#home">Paw♥Amanat</a>
+<div class="links">
+<a href="#home">Home</a>
+<a href="#pets">Rescue Pets</a>
+<a href="#story">Pet Story</a>
+<a href="#how">How It Works</a>
+</div>
+<a class="btn light" href="#pets">Explore</a>
+</div>
 </nav>
+
+<header class="hero" id="home">
+<div class="wrap">
+<div>
+<div class="eyebrow">Trust • Care • Transparency</div>
+<h1>Every Rescue.<br>Every Rupee.<br>Accounted For.</h1>
+<p>PawAmanat is a demo platform concept designed to make rescue information, support needs and contribution records easier to understand and track.</p>
+<a class="btn primary" href="#pets">Support a Rescue</a>
+</div>
+<div class="heroart">
+<div class="paw">🐾</div>
+<b>Small acts. Visible impact.</b>
+<span class="muted">Clear rescue information and accountable support.</span>
+</div>
+</div>
 </header>
 
 <main>
-
-<div class="hero">
-<h1>Every Rescue.<br>Every Rupee. Accounted For.</h1>
-<p>A transparent digital fundraising platform connecting animal rescuers, shelters and compassionate supporters.</p>
-<a href="#story" class="btn">Create a Pet Story</a>
-</div>
-
-<section id="impact">
-<h2 class="section-title">Our Impact Dashboard</h2>
-<p class="sub">Transparency starts with accountability.</p>
-<div class="stats">
-<div class="stat"><strong>02</strong>Demo Rescue Profiles</div>
-<div class="stat"><strong>PKR 0</strong>Real Donations</div>
-<div class="stat"><strong>100%</strong>Transparency Goal</div>
-</div>
-<div class="notice">
-<strong>Demo Notice:</strong> These are illustrative profiles. No real donations or payments are processed.
+<section class="section" style="padding-top:0">
+<div class="wrap stats">
+<div class="stat"><b id="totalRaised">Rs. 8,000</b><span>Demo contributions recorded</span></div>
+<div class="stat"><b>2</b><span>Demo pet profiles</span></div>
+<div class="stat"><b>100%</b><span>Payment transparency</span></div>
 </div>
 </section>
 
-<section id="rescues">
-<h2 class="section-title">Rescue Profiles</h2>
-<p class="sub">Demo profiles only. Real rescue cases will be added after verification.</p>
+<section class="section" id="pets">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Rescue profiles</div>
+<h2>Meet the pets</h2>
+<p>These are demonstration profiles. Verification is pending; no independently verified rescue case is being claimed.</p>
+</div>
 
-<div class="pet-grid">
-
-<div class="pet">
-<div class="pet-icon">🐶</div>
-<span class="tag">Demo · Verification Pending</span>
+<div class="pets">
+<article class="pet">
+<div class="pethead">
+<div class="emoji">🐶</div>
+<div>
+<span class="tag">DEMO · VERIFICATION PENDING</span>
 <h3>Buddy</h3>
-<p>Rescue ID: PET-2027-0001</p>
-<p>Funding Target: PKR 15,000</p>
-<p>Demo funding: PKR 0</p>
+<span class="muted">Dog • Karachi, Pakistan</span>
 </div>
+</div>
+<div class="petbody">
+<p>A sample rescue profile showing how known circumstances and support needs can be presented transparently.</p>
+<div class="fund"><span>Funding progress</span><b id="buddyText">Rs. 6,500 / Rs. 15,000</b></div>
+<div class="bar" id="buddyBar"><span style="width:43.33%"></span></div>
+<small class="muted" id="buddyPct">43% of demo target recorded</small>
+<div class="actions" style="margin-top:15px">
+<button class="btn primary" onclick="openDonate('buddy')">Donate to Buddy</button>
+<button class="btn outline" onclick="details('Buddy')">View details</button>
+</div>
+</div>
+</article>
 
-<div class="pet">
-<div class="pet-icon">🐱</div>
-<span class="tag">Demo · Verification Pending</span>
+<article class="pet">
+<div class="pethead">
+<div class="emoji">🐱</div>
+<div>
+<span class="tag">DEMO · VERIFICATION PENDING</span>
 <h3>Luna</h3>
-<p>Rescue ID: PET-2027-0002</p>
-<p>Funding Target: PKR 10,000</p>
-<p>Demo funding: PKR 0</p>
+<span class="muted">Cat • Karachi, Pakistan</span>
+</div>
+</div>
+<div class="petbody">
+<p>A sample profile showing a separate funding goal, recorded contributions and progress updates.</p>
+<div class="fund"><span>Funding progress</span><b id="lunaText">Rs. 1,500 / Rs. 10,000</b></div>
+<div class="bar" id="lunaBar"><span style="width:15%"></span></div>
+<small class="muted" id="lunaPct">15% of demo target recorded</small>
+<div class="actions" style="margin-top:15px">
+<button class="btn primary" onclick="openDonate('luna')">Donate to Luna</button>
+<button class="btn outline" onclick="details('Luna')">View details</button>
+</div>
+</div>
+</article>
 </div>
 
-</div>
-</section>
-
-<!-- AI PET STORY GENERATOR -->
-<section id="story">
-<h2 class="section-title">🐾 AI Pet Story Generator</h2>
-<p class="sub">Create a compassionate rescue story using the information you provide.</p>
-
-<div class="generator">
-
-<label for="petName">Pet Name</label>
-<input id="petName" type="text" placeholder="Enter pet name">
-
-<label for="animal">Animal Type</label>
-<select id="animal">
-<option value="">Select animal</option>
-<option>Dog</option>
-<option>Cat</option>
-<option>Rabbit</option>
-<option>Bird</option>
-<option>Other animal</option>
-</select>
-
-<label for="location">Rescue Location</label>
-<input id="location" type="text" placeholder="Enter city or area">
-
-<label for="condition">Known Condition and Circumstances</label>
-<textarea id="condition" placeholder="Describe only the known condition and circumstances."></textarea>
-
-<button class="generate" type="button" onclick="generateStory()">
-Generate Pet Story
-</button>
-
-<div class="result" id="result">
-<h3 id="storyTitle">Your Pet Story</h3>
-<p id="storyText"></p>
-<button class="copy" type="button" onclick="copyStory()">Copy Story</button>
-</div>
-
-<div class="notice">
-<strong>Transparency:</strong> This prototype creates a story draft from supplied information. It does not independently verify rescue claims, invent medical details or connect to an external AI model yet.
-</div>
-
+<div class="notice"><b>Important:</b> All displayed amounts are simulated. No real money is collected, transferred or deducted. Starting progress is illustrative demo data.</div>
 </div>
 </section>
 
-<section id="about">
-<h2 class="section-title">How PawAmanat Works</h2>
-<p class="sub">A simple accountability-first rescue support system.</p>
+<section class="section" id="story" style="background:#eff6f0">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Story builder</div>
+<h2>AI Pet Story Generator</h2>
+<p>This current version uses a fixed text template, not an external AI model. It uses only the details entered below.</p>
+</div>
+<div class="story">
+<form id="storyForm" class="fields">
+<div class="field">
+<label for="petName">Pet name</label>
+<input id="petName" required maxlength="40" placeholder="e.g. Buddy">
+</div>
+<div class="field">
+<label for="animal">Animal</label>
+<select id="animal"><option>Dog</option><option>Cat</option><option>Other animal</option></select>
+</div>
+<div class="field">
+<label for="location">Location</label>
+<input id="location" maxlength="60" placeholder="e.g. Karachi">
+</div>
+<div class="field">
+<label for="circumstances">Known circumstances</label>
+<textarea id="circumstances" required maxlength="500" placeholder="Enter only details you know"></textarea>
+</div>
+<div class="field full">
+<button class="btn primary">Generate Pet Story</button>
+</div>
+</form>
+<div class="output" id="storyOutput"></div>
+<button class="btn outline" id="copyStory" style="display:none;margin-top:10px">Copy story</button>
+</div>
+</div>
+</section>
 
+<section class="section" id="how">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Simple and transparent</div>
+<h2>How PawAmanat Works</h2>
+<p>A proposed workflow for responsible rescue support.</p>
+</div>
 <div class="steps">
-<div class="step">
-<h3>1. Rescue Profile</h3>
-<p>Create a unique rescue ID and provide supporting evidence.</p>
-</div>
-
-<div class="step">
-<h3>2. AI Pet Story</h3>
-<p>Prepare a compassionate story using supplied information.</p>
-</div>
-
-<div class="step">
-<h3>3. Transparent Funding</h3>
-<p>Display funding targets, donation records and expense updates.</p>
-</div>
-
-<div class="step">
-<h3>4. Impact Updates</h3>
-<p>Keep supporters informed with documented rescue progress.</p>
+<div class="step"><b>01</b><h3>Share a rescue profile</h3><p>Present known details, evidence, support needs and verification status.</p></div>
+<div class="step"><b>02</b><h3>Record support</h3><p>Keep contributions and updates connected to a specific rescue profile.</p></div>
+<div class="step"><b>03</b><h3>Show the impact</h3><p>Make progress and records easier for supporters to understand and review.</p></div>
 </div>
 </div>
 </section>
-
 </main>
 
-<footer>
-<h3>🐾 PawAmanat</h3>
-<p>Every Rescue. Every Rupee. Accounted For.</p>
-<p>Built for transparent animal welfare fundraising.</p>
-<p>Prototype demonstration — no real payments are accepted.</p>
+<footer class="footer">
+<div class="wrap">
+<div><b>PawAmanat</b><br><small>Every Rescue. Every Rupee. Accounted For.</small></div>
+<small>Prototype demonstration • Simulated donations • No real payment processing</small>
+</div>
 </footer>
 
+<div class="backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal">
+<button class="close" onclick="closeDonate()">✕</button>
+<h2 id="modalTitle">Donate</h2>
+<p class="muted" id="modalDesc">Record a demo contribution.</p>
+<div class="sim">SIMULATED PAYMENT — NO REAL MONEY WILL BE CHARGED.</div>
+
+<form id="donateForm">
+<div class="field">
+<label for="donor">Your name</label>
+<input id="donor" required maxlength="60" placeholder="Enter your name">
+</div>
+<div class="field" style="margin-top:12px">
+<label>Choose amount</label>
+<div class="amounts">
+<button type="button" data-value="500" class="active">Rs. 500</button>
+<button type="button" data-value="1000">Rs. 1,000</button>
+<button type="button" data-value="2500">Rs. 2,500</button>
+</div>
+</div>
+<div class="field">
+<label for="custom">Custom amount (PKR)</label>
+<input id="custom" type="number" min="1" max="1000000" step="1" placeholder="Optional — enter your own amount">
+</div>
+<label class="check">
+<input id="confirm" type="checkbox" required>
+<span>I understand this is a simulated demo contribution. No real payment will be made.</span>
+</label>
+<button class="btn primary" style="width:100%">Record Demo Contribution</button>
+</form>
+
+<div class="receipt" id="receipt">
+<h3>Demo receipt created</h3>
+<p class="muted" style="font-size:12px">This is not a bank or payment-provider receipt.</p>
+<div class="rline"><span>Transaction ID</span><b class="rid" id="tx"></b></div>
+<div class="rline"><span>Supporter</span><b id="rName"></b></div>
+<div class="rline"><span>Rescue profile</span><b id="rPet"></b></div>
+<div class="rline"><span>Demo amount</span><b id="rAmount"></b></div>
+<div class="rline"><span>Status</span><b>SIMULATED · RECORDED</b></div>
+<p class="muted" style="font-size:12px">No money was collected or transferred. Progress is a local demonstration record.</p>
+<button class="btn outline" onclick="window.print()">Print receipt</button>
+</div>
+</div>
+</div>
+
 <script>
-function generateStory(){
+const pets={
+buddy:{name:"Buddy",target:15000,base:6500,key:"pawamanat_buddy"},
+luna:{name:"Luna",target:10000,base:1500,key:"pawamanat_luna"}
+};
 
-const name=document.getElementById("petName").value.trim();
-const animal=document.getElementById("animal").value;
-const location=document.getElementById("location").value.trim();
-const condition=document.getElementById("condition").value.trim();
+let current="buddy",chosen=500;
 
-if(!name || !animal || !location || !condition){
-alert("Please complete all four fields.");
+function total(id){
+let n;
+try{n=Number(localStorage.getItem(pets[id].key))}catch(e){n=NaN}
+return Number.isFinite(n)&&n>=0?n:pets[id].base;
+}
+
+function fmt(n){
+return "Rs. "+Math.round(n).toLocaleString("en-PK");
+}
+
+function update(id){
+let p=pets[id],n=total(id),pct=Math.min(100,n/p.target*100);
+document.getElementById(id+"Text").textContent=fmt(n)+" / "+fmt(p.target);
+document.getElementById(id+"Pct").textContent=Math.round(pct)+"% of demo target recorded";
+document.getElementById(id+"Bar").querySelector("span").style.width=pct+"%";
+}
+
+function updateAll(){
+update("buddy");
+update("luna");
+document.getElementById("totalRaised").textContent=fmt(total("buddy")+total("luna"));
+}
+
+function openDonate(id){
+current=id;
+document.getElementById("modalTitle").textContent="Donate to "+pets[id].name;
+document.getElementById("modalDesc").textContent="Record a simulated contribution for "+pets[id].name+"'s demo profile.";
+document.getElementById("donateForm").style.display="block";
+document.getElementById("receipt").style.display="none";
+document.getElementById("donateForm").reset();
+chosen=500;
+document.querySelectorAll(".amounts button").forEach((b,i)=>b.classList.toggle("active",i===0));
+document.getElementById("modal").classList.add("show");
+}
+
+function closeDonate(){
+document.getElementById("modal").classList.remove("show");
+}
+
+document.querySelectorAll(".amounts button").forEach(b=>{
+b.addEventListener("click",()=>{
+chosen=Number(b.dataset.value);
+document.getElementById("custom").value="";
+document.querySelectorAll(".amounts button").forEach(x=>x.classList.toggle("active",x===b));
+});
+});
+
+document.getElementById("custom").addEventListener("input",()=>{
+if(document.getElementById("custom").value){
+document.querySelectorAll(".amounts button").forEach(x=>x.classList.remove("active"));
+}
+});
+
+document.getElementById("donateForm").addEventListener("submit",e=>{
+e.preventDefault();
+let name=document.getElementById("donor").value.trim();
+let v=document.getElementById("custom").value;
+let amount=v?Number(v):chosen;
+
+if(!name||!Number.isSafeInteger(amount)||amount<1||amount>1000000){
+alert("Enter a valid name and amount between Rs. 1 and Rs. 1,000,000.");
 return;
 }
+if(!document.getElementById("confirm").checked)return;
 
-const title="Meet "+name+" — A "+animal+" Rescue Story";
+let n=total(current)+amount;
+try{localStorage.setItem(pets[current].key,String(n))}catch(e){}
+updateAll();
 
-const story=
-"MEET "+name.toUpperCase()+"\n\n"+
-"Animal: "+animal+"\n"+
-"Location: "+location+"\n\n"+
-name+" is a "+animal.toLowerCase()+" whose story has been shared with PawAmanat.\n\n"+
-"KNOWN CIRCUMSTANCES:\n"+
-condition+"\n\n"+
-"Every animal deserves compassion, responsible care and a chance for a better future. PawAmanat aims to make rescue information and support transparent, with updates based on documented evidence.\n\n"+
-"Support for this case should be based on verified information and clearly recorded needs.\n\n"+
-"PawAmanat — Every Rescue. Every Rupee. Accounted For.\n\n"+
-"Note: This story draft uses information supplied by the user. The details have not been independently verified.";
+document.getElementById("tx").textContent=
+"PA-DEMO-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
 
-document.getElementById("storyTitle").textContent=title;
-document.getElementById("storyText").textContent=story;
-document.getElementById("result").style.display="block";
-
-document.getElementById("result").scrollIntoView({
-behavior:"smooth",
-block:"nearest"
+document.getElementById("rName").textContent=name;
+document.getElementById("rPet").textContent=pets[current].name;
+document.getElementById("rAmount").textContent=fmt(amount);
+document.getElementById("donateForm").style.display="none";
+document.getElementById("receipt").style.display="block";
 });
 
-}
-
-function copyStory(){
-
-const story=document.getElementById("storyText").textContent;
-
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(story).then(function(){
-alert("Story copied successfully!");
-}).catch(function(){
-alert("Please select and copy the story manually.");
+document.getElementById("modal").addEventListener("click",e=>{
+if(e.target.id==="modal")closeDonate();
 });
-}else{
-alert("Please select and copy the story manually.");
+
+function details(n){
+alert(n+" is a demo profile. Verification status: Pending. No independent rescue verification is claimed.");
 }
 
+document.getElementById("storyForm").addEventListener("submit",e=>{
+e.preventDefault();
+let n=document.getElementById("petName").value.trim();
+let a=document.getElementById("animal").value;
+let l=document.getElementById("location").value.trim()||"Not provided";
+let c=document.getElementById("circumstances").value.trim();
+
+let s=`MEET ${n.toUpperCase()}
+
+Animal: ${a}
+Location: ${l}
+
+${n} is a ${a.toLowerCase()} whose story has been shared with PawAmanat.
+
+KNOWN CIRCUMSTANCES:
+${c}
+
+Every animal deserves compassion, responsible care and a chance for a better future. PawAmanat aims to make rescue information and support transparent, with updates based on documented evidence.
+
+Support for this case should be based on verified information and clearly recorded needs.
+
+PawAmanat — Every Rescue. Every Rupee. Accounted For.
+
+Note: This story draft uses information supplied by the user. Details have not been independently verified.
+
+This is a template-based draft, not AI-generated text.`;
+
+document.getElementById("storyOutput").textContent=s;
+document.getElementById("storyOutput").style.display="block";
+document.getElementById("copyStory").style.display="inline-block";
+});
+
+document.getElementById("copyStory").addEventListener("click",async()=>{
+try{
+await navigator.clipboard.writeText(document.getElementById("storyOutput").textContent);
+alert("Story copied.");
+}catch(e){
+alert("Please select and copy the story text.");
 }
+});
+
+updateAll();
 </script>
-
 </body>
 </html>
