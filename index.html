@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawAmanat | Every Rescue. Every Rupee. Accounted For.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f6f8f5;color:#24332d;line-height:1.6}
+header{background:#123d32;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:75px 7%;background:linear-gradient(120deg,#e0f2e9,#f7f5e9);text-align:center}
+.hero h1{font-size:42px;line-height:1.2;margin-bottom:18px}
+.hero p{max-width:650px;margin:auto;color:#52665d}
+.btn{display:inline-block;background:#16835e;color:white;padding:13px 24px;border-radius:8px;text-decoration:none;margin-top:22px;border:0;cursor:pointer;font-weight:bold}
+section{padding:55px 7%}
+.section-title{text-align:center;font-size:29px;margin-bottom:12px}
+.sub{text-align:center;color:#718078;margin-bottom:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.stat,.pet,.panel{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #173d3210}
+.stat{text-align:center}
+.stat strong{font-size:27px;color:#16835e;display:block}
+.pet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.pet h3{margin:12px 0 5px}
+.pet p{color:#65736c;font-size:14px}
+.tag{display:inline-block;background:#fff0cc;color:#805b00;padding:4px 9px;border-radius:20px;font-size:12px;margin-top:8px}
+.progress{height:10px;background:#e5ece8;border-radius:20px;margin:12px 0;overflow:hidden}
+.progress span{display:block;height:100%;background:#16835e}
+.pet button{width:100%;padding:11px;background:#16835e;color:white;border:0;border-radius:7px;cursor:pointer}
+.notice{background:#fff7df;border-left:4px solid #d6a52b;padding:14px;margin-top:22px;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.step{background:white;padding:22px;border-radius:12px}
+footer{background:#123d32;color:#dcebe4;text-align:center;padding:30px 7%;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🐾 PawAmanat</div>
+<nav>
+<a href="#about">About</a>
+<a href="#rescues">Rescues</a>
+<a href="#impact">Our Impact</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Every Rescue.<br>Every Rupee. Accounted For.</h1>
+<p>A transparent digital fundraising platform connecting animal rescuers, shelters and compassionate supporters.</p>
+<a href="#rescues" class="btn">Explore Rescue Profiles</a>
+</div>
+
+<section id="impact">
+<h2 class="section-title">Our Impact Dashboard</h2>
+<p class="sub">A demonstration of transparent rescue funding.</p>
+<div class="stats">
+<div class="stat"><strong>02</strong>Demo Rescue Profiles</div>
+<div class="stat"><strong>PKR 0</strong>Real Donations</div>
+<div class="stat"><strong>100%</strong>Expense Tracking Goal</div>
+</div>
+<div class="notice">
+<strong>Demo Notice:</strong> This is a prototype. All profiles and funding figures are illustrative. No real donations or payments are processed.
+</div>
+</section>
+
+<section id="rescues">
+<h2 class="section-title">Rescue Profiles</h2>
+<p class="sub">Each rescue has an identification number and a transparent funding record.</p>
+
+<div class="pet-grid">
+
+<div class="pet">
+<div style="font-size:55px;text-align:center">🐶</div>
+<span class="tag">Verification Pending · Demo</span>
+<h3>Buddy — Rescue Profile</h3>
+<p><b>Rescue ID:</b> PET-2027-0001</p>
+<p><b>Location:</b> Pakistan (Demo)</p>
+<p><b>Funding Target:</b> PKR 15,000</p>
+<div class="progress"><span style="width:0%"></span></div>
+<p>Demo funding progress: PKR 0 / 15,000</p>
+<button onclick="showDemo()">View Demo Details</button>
+</div>
+
+<div class="pet">
+<div style="font-size:55px;text-align:center">🐱</div>
+<span class="tag">Verification Pending · Demo</span>
+<h3>Luna — Rescue Profile</h3>
+<p><b>Rescue ID:</b> PET-2027-0002</p>
+<p><b>Location:</b> Pakistan (Demo)</p>
+<p><b>Funding Target:</b> PKR 10,000</p>
+<div class="progress"><span style="width:0%"></span></div>
+<p>Demo funding progress: PKR 0 / 10,000</p>
+<button onclick="showDemo()">View Demo Details</button>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">How PawAmanat Works</h2>
+<p class="sub">A simple accountability-first rescue support system.</p>
+<div class="steps">
+<div class="step"><h3>1. Rescue Profile</h3><p>Create a unique rescue ID and provide supporting evidence.</p></div>
+<div class="step"><h3>2. AI Pet Story</h3><p>Generate a clear story using only supplied and verified information.</p></div>
+<div class="step"><h3>3. Transparent Funding</h3><p>Display funding targets, donation records and expense updates.</p></div>
+<div class="step"><h3>4. Impact Updates</h3><p>Keep supporters informed with documented rescue progress.</p></div>
+</div>
+</section>
+
+<footer>
+<h3>PawAmanat 🐾</h3>
+<p>Every Rescue. Every Rupee. Accounted For.</p>
+<p>Built to support transparent animal welfare fundraising.</p>
+<p>Prototype demonstration — no real payments are accepted.</p>
+</footer>
+
+<script>
+function showDemo(){
+alert("This is a demonstration rescue profile. Verification and payment features are not connected yet.");
+}
+</script>
+
+</body>
+</html>
